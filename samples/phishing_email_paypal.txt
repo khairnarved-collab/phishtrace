@@ -1,0 +1,17 @@
+From: PayPal Security <service.alert29481@gmail.com>
+Reply-To: billing-dept@secure-verify-team.top
+Subject: URGENT: Your PayPal account has been suspended
+
+Dear Customer,
+
+We detected unusual activity on your account. Your account has been suspended
+until you verify your identity. You must act now - failure to verify within 24 hours
+will result in your account being permanently closed.
+
+Click here to confirm your password and billing information:
+http://paypal.com.secure-login.verify-account.xyz/webscr?cmd=_login&redirect=http://evil.example
+
+Please also have your credit card number and CVV ready.
+
+Thank you,
+PayPal Security Team
