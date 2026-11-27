@@ -1,0 +1,15 @@
+# Render "Blueprint": tells render.com how to host PhishTrace for free.
+# Optional API keys are added in the Render dashboard (Environment tab), never here.
+services:
+  - type: web
+    name: phishtrace
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    envVars:
+      - key: ENABLE_WHOIS
+        value: "true"
+      - key: GOOGLE_SAFE_BROWSING_API_KEY
+        sync: false
+      - key: VIRUSTOTAL_API_KEY
+        sync: false

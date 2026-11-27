@@ -5,11 +5,12 @@ Run with:   uvicorn app.main:app --reload
 Docs:       http://127.0.0.1:8000/docs   (interactive API explorer)
 """
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import Response
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 
 from . import config, database, threat_intel
@@ -125,3 +126,22 @@ def api_status():
         },
         "threat_intel_configured": threat_intel.any_configured(),
     }
+
+
+# ---------- Serve the built React website (used for online deployment) ----------
+# After `npm run build`, the website lives in frontend/dist. If that folder exists,
+# the backend serves it too, so a single server runs the whole app.
+# During local development (npm run dev) this folder usually does not exist and
+# Vite serves the website instead.
+FRONTEND_DIST = (config.BASE_DIR.parent / "frontend" / "dist").resolve()
+
+if FRONTEND_DIST.is_dir():
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(404, "Not found.")
+        candidate = (FRONTEND_DIST / full_path).resolve()
+        # only serve real files that are inside the dist folder (no path traversal)
+        if full_path and candidate.is_file() and FRONTEND_DIST in candidate.parents:
+            return FileResponse(candidate)
+        return FileResponse(FRONTEND_DIST / "index.html")   # React Router handles the page

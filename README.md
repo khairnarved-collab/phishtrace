@@ -128,6 +128,21 @@ cd frontend && npm install && npm run dev
 
 ---
 
+## 🌍 Deploy Online (free, on Render)
+
+GitHub Pages only hosts static files and cannot run the Python backend. PhishTrace includes a
+`Dockerfile` and `render.yaml`, so [Render](https://render.com) can host the website and the backend together for free.
+
+1. Sign up at <https://render.com> with **"Sign in with GitHub"**.
+2. Open <https://dashboard.render.com/blueprints>, click **New Blueprint Instance**, and choose this repository.
+3. Click **Apply**. The first build takes about 5 minutes. Your link will be `https://phishtrace-xxxx.onrender.com`.
+4. Optional: add API keys under **Environment** in the Render dashboard (never in the code).
+
+Notes on the free plan: the site sleeps after 15 minutes of inactivity, so the next visit takes about 30–50 seconds to wake it.
+Investigation history is not kept after a restart or redeploy.
+
+---
+
 ## 🔑 Optional API Configuration
 
 PhishTrace works **without any API keys**. Keys add confirmed threat-intelligence checks. Both are **free**.
@@ -203,6 +218,7 @@ There are 29 tests covering URL rules, email rules, website HTML analysis, SSRF 
 ```
 phishtrace/
 ├── setup.bat                 # one-time install (Windows)
+├── Dockerfile / render.yaml  # free online hosting on Render
 ├── start.bat                 # start backend + frontend (Windows)
 ├── README.md
 ├── .gitignore
