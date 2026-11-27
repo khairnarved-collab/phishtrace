@@ -2,6 +2,9 @@
 
 > **Investigate Before You Trust.** Detect phishing threats, suspicious websites and malicious emails.
 
+🌐 **Live demo:** <https://phishtrace-fj8p.onrender.com>
+*(Free hosting: if the site has been idle, the first load takes about 30–50 seconds while it wakes up.)*
+
 PhishTrace investigates suspicious **URLs**, **websites** and **emails** and produces a clear, explainable
 security report. It doesn't just say "safe" or "dangerous": it lists every warning sign it found, explains
 why each one matters, and recommends what to do.
